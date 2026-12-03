@@ -1,4 +1,5 @@
 import PrebillApiClient from '../core/PrebillApiClient.js';
+import { hasMaxDecimals } from '../core/http.js';
 
 export class CargoFijoError extends Error {
     constructor(message, status = 400) { super(message); this.status = status; }
@@ -16,7 +17,7 @@ const CONCEPTO_MAX = 200;
 
 function validateMonto(monto) {
     if (typeof monto !== 'number' || !Number.isFinite(monto) || monto <= 0) throw new CargoFijoError('monto debe ser un número mayor que 0.');
-    if (Math.round(monto * 100) !== monto * 100) throw new CargoFijoError('monto admite como máximo 2 decimales.');
+    if (!hasMaxDecimals(monto)) throw new CargoFijoError('monto admite como máximo 2 decimales.');
     return monto;
 }
 

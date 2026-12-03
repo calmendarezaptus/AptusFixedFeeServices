@@ -81,3 +81,8 @@ test('igualas: periodo YYYY-MM obligatorio y respuesta validada', async () => {
     f = fixture({ ok: true });
     await assert.rejects(f.service.generarIgualas({ periodo: '2026-11' }), e => e.status === 502 && e.outcome_unknown === true);
 });
+
+test('montos con 2 decimales que en binario no son exactos (1.12, 4.90...) se aceptan', () => {
+    for (const monto of [...[1.1, 1.15, 2.2, 0.29, 0.07, 1.12, 4.9, 8.05, 2.03], 1234.56]) assert.equal(validateCargoFijo('1', { ...input, monto }).monto, monto);
+    assert.throws(() => validateCargoFijo('1', { ...input, monto: 10.005 }), /2 decimales/);
+});
