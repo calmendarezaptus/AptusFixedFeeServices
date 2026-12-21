@@ -13,7 +13,7 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 // "Entrar con Zoho": verifica el pase (X-Aptus-Pase) y expone GET /:org/auth/yo. Modo por APTUS_AUTH_MODO (observar por omisión).
-usarPase(app);
+usarPase(app, { funcion: 'fixed_fee_services' });
 
 const service = req => new CargoFijoService(req.params.organizationId, { req });
 
